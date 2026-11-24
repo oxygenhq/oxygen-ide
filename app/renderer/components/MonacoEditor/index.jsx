@@ -37,6 +37,27 @@ if (PasteAction) {
             }
             return true;
         }
+        // Focus can also be in a text field of an editor widget, e.g. the search box of the Find/Replace widget. Monaco
+        // cancels the Ctrl+V key press for those too (and then runs this command), so without the following nothing
+        // would be pasted there.
+        const active = document.activeElement;
+        if (
+            active &&
+            (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA') &&
+            !active.readOnly &&
+            !active.disabled &&
+            active.closest('.monaco-editor')
+        ) {
+            const text = clipboard.readText();
+            if (text) {
+                // insertText replaces the selection, keeps the field's undo history and fires the 'input' event the widget listens to
+                if (!document.execCommand('insertText', false, text)) {
+                    active.setRangeText(text, active.selectionStart, active.selectionEnd, 'end');
+                    active.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            }
+            return true;
+        }
         return false;
     });
 }
