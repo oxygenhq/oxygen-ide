@@ -233,6 +233,13 @@ export default class TestRunnerService extends ServiceBase {
                     // rather than anything pointing at the real cause. Match the same fallback
                     // SeleniumService.checkDriver() already uses correctly.
                     const driverKey = TEST_TARGET_TO_DRIVER_KEY[testTarget] || testTarget;
+                    // Get rid of leftover IE windows and IE driver processes from a previous run. This has to
+                    // happen BEFORE the driver is started below: doing it afterwards (as it used to be done, right
+                    // before the test is launched) also kills the IEDriverServer that has just been started for
+                    // this very run, and the test then fails with "Unable to connect to http://localhost:9518/".
+                    if (driverKey === 'ie') {
+                        this._killIEWebdriver();
+                    }
                     const seleniumService = this.getService('SeleniumService');
                     let driverPort = null;
                     try {
@@ -416,9 +423,6 @@ export default class TestRunnerService extends ServiceBase {
         // initialize Oxygen Runner
         try {
             if (!processingError) {
-                if (caps && caps.browserName && caps.browserName === 'ie') {
-                    this._killIEWebdriver();
-                }
                 options._oxide = true;
                 this.reporter = new ReportAggregator(options);
                 provider && await provider.onBeforeTest(caps, options, this.reporter);
