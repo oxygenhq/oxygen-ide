@@ -51,8 +51,10 @@
     "@babel/preset-flow": "7.29.7",
     "@babel/preset-react": "7.29.7",
     "@babel/register": "7.29.7",
-    "@electron/asar": "4.3.2",
+    "@electron/asar": "4.3.4",
     "@electron/rebuild": "4.2.1",
+    "@eslint/compat": "2.1.1",
+    "@eslint/js": "9.39.5",
     "@pmmmwh/react-refresh-webpack-plugin": "0.6.3",
     "archiver": "8.0.0",
     "babel-loader": "10.1.1",
@@ -67,8 +69,8 @@
     "css-loader": "7.1.5",
     "css-minimizer-webpack-plugin": "8.0.0",
     "electron": "39.8.10",
-    "eslint": "8.57.1",
-    "eslint-plugin-compat": "6.2.1",
+    "eslint": "9.39.5",
+    "eslint-plugin-compat": "7.0.2",
     "eslint-plugin-flowtype": "8.0.3",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-promise": "7.3.0",
@@ -77,6 +79,7 @@
     "flow-bin": "0.326.0",
     "flow-runtime": "0.17.0",
     "flow-typed": "4.1.1",
+    "globals": "17.14.0",
     "grunt": "1.6.3",
     "husky": "7.0.4",
     "mini-css-extract-plugin": "2.10.2",
@@ -105,7 +108,7 @@
     "@sentry/electron": "8.4.0",
     "@sentry/webpack-plugin": "11.12.0",
     "antd": "5.29.3",
-    "browserstack-local": "1.5.16",
+    "browserstack-local": "1.5.17",
     "core-js": "3.49.0",
     "detect-port": "2.1.0",
     "doctrine": "3.0.0",
@@ -155,5 +158,10 @@
   },
   "engines": {
     "node": ">=22.19.0"
+  },
+  "overrides": {
+    "eslint-plugin-flowtype": {
+      "eslint": "$eslint"
+    }
   }
 }
