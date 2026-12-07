@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v2.1.0 (2026-12-07)
+
+#### :tada: New Feature
+* Update oxygen-cli from v2.1.0 to v2.2.0. See [Oxygen ChangeLog](https://github.com/oxygenhq/oxygen/blob/master/CHANGELOG.md).
+
+#### :beetle: Bug Fix
+* Fix Ctrl+V not working in search fields.
+* Fix test execution on IE.
+
+#### :house: Internal
+* Update dependencies.
+
 ## v2.0.0 (2026-11-17)
 
 #### :boom: Breaking Change
