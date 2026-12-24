@@ -16,10 +16,10 @@
   "dependencies": {
     "@sentry/electron": "8.4.0",
     "appium-adb": "15.0.9",
-    "chokidar": "6.0.0",
-    "fast-xml-parser": "5.11.1",
-    "mixpanel": "0.24.0",
-    "oxygen-cli": "2.2.0",
-    "rimraf": "6.1.4"
+    "chokidar": "6.0.1",
+    "fast-xml-parser": "5.12.1",
+    "mixpanel": "0.26.0",
+    "oxygen-cli": "2.3.2",
+    "rimraf": "6.1.6"
   }
 }
