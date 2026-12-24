@@ -446,9 +446,12 @@ export default class TestRunnerService extends ServiceBase {
             if (this.currentDriverKey && runGeneration === this._runGeneration) {
                 // driver is only stopped when the test did not fail, so a failed
                 // browser session stays open for inspection/debugging, matching
-                // the existing chrome/edge cleanup behavior in oxygen-cli
+                // the existing chrome/edge cleanup behavior in oxygen-cli.
+                // A manual Stop (isStopping) keeps the browser open too: relying on lastTestFailed alone
+                // was racy, as it is only set when a FAILED result event happens to arrive before this
+                // block runs (a CANCELED result sets it to false), so the browser closed only sometimes.
                 const seleniumService = this.getService('SeleniumService');
-                if (seleniumService && !this.lastTestFailed) {
+                if (seleniumService && !this.lastTestFailed && !this.isStopping) {
                     await seleniumService.stopDriver(this.currentDriverKey);
                 }
                 this.currentDriverKey = null;
