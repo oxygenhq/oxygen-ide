@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v2.2.1 (2026-12-24)
+
+#### :tada: New Feature
+* Update oxygen-cli from v2.2.0 to v2.3.2. See [Oxygen ChangeLog](https://github.com/oxygenhq/oxygen/blob/master/CHANGELOG.md).
+
+#### :beetle: Bug Fix
+* Fix the browser sometimes closing when a test is stopped.
+* Fix a misleading error in the log when using a manually placed ChromeDriver.
+
+#### :house: Internal
+* Update dependencies.
+
 ## v2.1.0 (2026-12-07)
 
 #### :tada: New Feature
