@@ -306,26 +306,25 @@ export default class SeleniumService extends ServiceBase {
             chromeDriverPath = await this.findLocalChromeDriver(chromeVersion);
             if (chromeDriverPath) {
                 console.log('Found matching ChromeDriver at ' + chromeDriverPath);
-            } else {
-                throw new Error('Cannot find it localy');
+                return chromeDriverPath;
             }
+            console.log('No downloaded ChromeDriver matches Chrome ' + chromeVersion + ', looking for a user placed one.');
         } catch (e) {
             console.warn('Failure setting up ChromeDriver.', e);
-            // if something bad happens, check if user has placed the driver manually
-            // getChromeDriverBinPathExact without arguments will try to resolve driver located at the root folder
-            chromeDriverPath = await this.getChromeDriverBinPathExact();
-            if (chromeDriverPath) {
-                console.log('Using user placed ChromeDriver from ' + chromeDriverPath);
-            } else {
-                // ChromeDriver is neither bundled with the IDE nor placed by the user — resolve
-                // and download the matching version. Prompt the user instead if that resolution
-                // itself fails (e.g. no internet access), rather than falling back to a
-                // possibly-mismatched driver.
-                this.notify({
-                    type: ON_CHROME_DRIVER_ERROR,
-                    chromeVersion: chromeVersion
-                });
-            }
+        }
+
+        // check if user has placed the driver manually
+        // getChromeDriverBinPathExact without arguments will try to resolve driver located at the root folder
+        chromeDriverPath = await this.getChromeDriverBinPathExact();
+        if (chromeDriverPath) {
+            console.log('Using user placed ChromeDriver from ' + chromeDriverPath);
+        } else {
+            // there is no usable driver: prompt the user to get one, rather than falling back to a
+            // possibly-mismatched driver.
+            this.notify({
+                type: ON_CHROME_DRIVER_ERROR,
+                chromeVersion: chromeVersion
+            });
         }
         return chromeDriverPath;
     }
