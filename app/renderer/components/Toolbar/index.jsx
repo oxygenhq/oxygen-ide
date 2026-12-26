@@ -444,7 +444,7 @@ export default class Toolbar extends React.Component<Props> {
                             className={ this._getControlClassNames(Controls.TEST_RUN, 'button') }
                             disabled={ !this._isEnabled(Controls.TEST_RUN) }
                         >
-                            <PlayCircleFilled title="Run Test" /> <span>Run</span>
+                            <PlayCircleFilled title={ process.platform === 'darwin' ? 'Run Test (Cmd+R)' : 'Run Test (Ctrl+R)' } /> <span>Run</span>
                         </button>
                         {
                             cloudProvidesBrowsersAndDevicesEnabled && 

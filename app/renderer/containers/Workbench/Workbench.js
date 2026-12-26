@@ -159,6 +159,8 @@ export default class Workbench extends React.Component<Props> {
         // start IDE initialization process
         this.props.initialize();
         this.props.startRecorderWatcher();
+        // on the window, so that it works wherever the focus is
+        window.addEventListener('keydown', this.runShortcutCallback, true);
     }
 
     componentDidUpdate() {
@@ -173,6 +175,7 @@ export default class Workbench extends React.Component<Props> {
     }
 
     componentWillUnmount() {
+        window.removeEventListener('keydown', this.runShortcutCallback, true);
         // stop IDE process
         if (this.props.deactivate) {
             this.props.deactivate();
@@ -193,6 +196,19 @@ export default class Workbench extends React.Component<Props> {
             this.elem.removeEventListener('keyup', this.keyupCallback);
         }
     }
+
+    // Ctrl+R (Cmd+R on macOS) does the same as the Run button
+    runShortcutCallback = (e) => {
+        // e.code is the physical key, so this works with any keyboard layout
+        if (e.code !== 'KeyR' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) {
+            return;
+        }
+        e.preventDefault();
+        const { visible, enabled } = this.getToolbarControlsState()[Controls.TEST_RUN];
+        if (visible && enabled && !e.repeat) {
+            this.handleToolbarButtonClick(Controls.TEST_RUN);
+        }
+    };
 
     keydownCallback = (e) => {
         //   if(e.key === 'Control'){
